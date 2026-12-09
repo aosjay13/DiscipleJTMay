@@ -1,0 +1,8 @@
+# Files in this folder that Cloudflare must not serve (see wrangler.jsonc assets).
+.git
+.github
+.claude
+.cache
+.wrangler
+node_modules
+CLAUDE.md

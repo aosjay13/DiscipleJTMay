@@ -74,7 +74,10 @@ new page, its index and `sitemap.xml`.
 ## 5. Ship and confirm
 
 Commit as `Add the <kind> <Title> to the <index> page.` Then open a pull
-request and merge it, or push to `main` if the user said to. A push to `main`
+request and merge it, or push to `main` if the user said to. In cloud sessions
+`gh pr` is refused; use REST with `R=repos/aosjay13/DiscipleJTMay`:
+`gh api $R/pulls -f title=... -f head=<branch> -f base=main -f body=...`, then
+`gh api -X PUT $R/pulls/<n>/merge -f merge_method=squash`. A push to `main`
 deploys through `.github/workflows/deploy.yml`. When that run finishes:
 
 ```bash

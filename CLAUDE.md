@@ -19,3 +19,7 @@ site. Change it only when a command or the layout changes.
 - Never type Bible verses out: use `scripts/kjv.mjs`.
 - House style and doctrine voice: the `theological-class-designer` skill.
 - `.assetsignore` keeps `.claude/`, `CLAUDE.md` and `.cache/` off the live site.
+- Printable PDF of a page: `node scripts/print-pdf.mjs "<page>.html" --out <file>.pdf`.
+  Handouts are Letter, 2 pages at most, with narrow 0.25in margins (never the
+  pages' own ~0.7in); the script picks the largest type that fits. Send the PDF
+  to the user.

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico?v=20260709" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20260709">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20260709">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260709">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cinzel:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Discipleship Class - Level 1 Summary</title>
+<style>
+  :root {
+    --gold:        #8B6914;
+    --gold-light:  #C9A84C;
+    --gold-pale:   #F5EDD8;
+    --crimson:     #7A1F1F;
+    --crimson-soft:#9B3434;
+    --ink:         #1C1A17;
+    --ink-mid:     #3D3829;
+    --ink-soft:    #6B6047;
+    --parchment:   #FAF6EE;
+    --cream:       #F2EBD9;
+    --rule:        #C9A84C44;
+    --rule-solid:  #C9A84C;
+    --shadow:      rgba(28,26,23,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #EDE4CF;
+    font-family: 'EB Garamond', Georgia, 'Liberation Serif', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ---- PAGE SHELL ---- */
+  .page {
+    max-width: 940px;
+    margin: 0 auto;
+    background: var(--parchment);
+    border: 1px solid #D4B97A;
+    box-shadow: 0 2px 0 #B8973A, 0 4px 24px var(--shadow), 0 1px 0 #E8D49A inset;
+    position: relative;
+  }
+  .page::before, .page::after {
+    content: ''; position: absolute; width: 40px; height: 40px;
+    border-color: var(--gold-light); border-style: solid; pointer-events: none;
+    z-index: 3;
+  }
+  .page::before { top: 12px; left: 12px;  border-width: 2px 0 0 2px; }
+  .page::after  { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+  /* ---- HEADER ---- */
+  .doc-header {
+    text-align: center;
+    padding: 3.4rem 3rem 2.6rem;
+    background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-soft) 100%);
+    color: var(--gold-pale);
+    border-bottom: 3px solid var(--gold-light);
+    position: relative;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .doc-header::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(201,168,76,0.4); pointer-events: none; }
+  .header-ornament { font-size: 1.1rem; color: var(--gold-light); letter-spacing: 0.55em; display: block; margin-bottom: 0.9rem; }
+  .doc-eyebrow { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.9rem; }
+  .doc-title { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 2.3rem; font-weight: 700; color: #FBF4E2; letter-spacing: 0.05em; line-height: 1.2; text-transform: uppercase; }
+  .doc-subtitle { font-size: 1.05rem; color: var(--gold-pale); font-style: italic; letter-spacing: 0.02em; margin-top: 0.7rem; }
+  .header-rule { text-align: center; margin-top: 1.4rem; line-height: 1; }
+  .header-rule span { display: inline-block; width: 118px; border-top: 1px solid var(--gold-light); vertical-align: middle; }
+  .header-rule i { color: var(--gold-light); font-style: normal; font-size: 0.95rem; vertical-align: middle; padding: 0 0.8rem; }
+
+  /* ---- BODY ---- */
+  .doc-body { padding: 2.2rem 3rem 3rem; }
+
+  .preamble { font-size: 1.05rem; line-height: 1.82; color: var(--ink-mid); text-align: justify; margin-bottom: 1.9rem; }
+  .preamble p { margin-bottom: 0.9rem; }
+  .preamble p:last-child { margin-bottom: 0; }
+
+  /* ---- LESSON SECTIONS ---- */
+  .section { margin-top: 1.9rem; }
+  .section-header { border-bottom: 2px solid var(--rule-solid); padding-bottom: 0.5rem; margin-bottom: 0.9rem; }
+  .section-header .section-title { display: inline; }
+  .section-num {
+    font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.7rem; font-weight: 700;
+    background: var(--crimson); color: var(--gold-pale);
+    padding: 0.22rem 0.42rem; letter-spacing: 0.04em; line-height: 1; margin-right: 0.6rem;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .section-title { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 1.14rem; font-weight: 700; color: var(--crimson); line-height: 1.3; }
+  .section-body { font-size: 1.05rem; line-height: 1.82; color: var(--ink-mid); text-align: justify; }
+  .section-body p { margin-bottom: 0.9rem; }
+  .section-body p:last-child { margin-bottom: 0; }
+
+  /* ---- REVIEW POINTS ---- */
+  .review-list { padding-left: 1.3rem; text-align: left; line-height: 1.6; }
+  .review-list li { margin-bottom: 0.35rem; }
+  .review-list li::marker { color: var(--gold); }
+  .review-list strong { color: var(--crimson); }
+
+  /* ---- SCRIPTURE BOX ---- */
+  .verse {
+    margin: 0.9rem 0 1rem; padding: 0.75rem 1.1rem;
+    background: var(--cream); border-left: 4px solid var(--gold-light);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .verse-ref { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; color: var(--crimson); }
+  .verse-dot { color: var(--gold); padding: 0 0.35rem; }
+  .verse-text { font-style: italic; color: var(--ink-mid); font-size: 1rem; line-height: 1.72; }
+
+  /* ---- HISTORICAL QUOTE (formatted like a scripture box) ---- */
+  .verse.history { border-left-color: var(--crimson-soft); }
+
+  /* ---- TRANSITION LINE ---- */
+  .transition {
+    margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--rule-solid);
+    text-align: center; font-style: italic; color: var(--ink-soft); font-size: 1rem;
+  }
+
+  /* ---- WORKSHEET ---- */
+  .worksheet-head { margin-bottom: 1.5rem; }
+  .name-date { margin-bottom: 1.4rem; font-size: 0; }
+  .name-date > div { display: inline-block; width: 48%; vertical-align: bottom; font-size: 1rem; }
+  .name-date > div:first-child { margin-right: 4%; }
+  .nd-label { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .nd-line { border-bottom: 1px solid var(--rule-solid); height: 1.5rem; }
+  .worksheet-title {
+    font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.92rem; font-weight: 700; color: var(--crimson);
+    letter-spacing: 0.06em; border-bottom: 2px solid var(--rule-solid); padding-bottom: 0.5rem;
+  }
+  .worksheet-title em { font-family: 'EB Garamond', Georgia, 'Liberation Serif', serif; font-weight: 400; font-size: 0.94rem; color: var(--ink-soft); letter-spacing: 0; }
+
+  .q-block { margin: 1.3rem 0; }
+  .q-head { margin-bottom: 0.45rem; }
+  .q-num {
+    font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.68rem; font-weight: 700;
+    background: var(--crimson); color: var(--gold-pale); padding: 0.2rem 0.4rem; line-height: 1; margin-right: 0.55rem;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .q-ref { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .q-verse {
+    background: var(--cream); border-left: 4px solid var(--gold-light);
+    padding: 0.6rem 1rem; font-style: italic; color: var(--ink-mid); font-size: 0.97rem; line-height: 1.7;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .q-verse + .q-verse { margin-top: 0.35rem; }
+  .q-verse .verse-ref { font-style: normal; margin-right: 0.35rem; }
+  .q-prompt { font-size: 1.02rem; line-height: 1.7; color: var(--ink); margin-top: 0.6rem; }
+  .lines { margin-top: 0.55rem; }
+  .lines .line { height: 0.42in; border-bottom: 1px solid var(--rule-solid); }
+
+  /* ---- CARRY WITH YOU ---- */
+  .carry {
+    margin-top: 2rem; padding: 1.2rem 1.6rem 1.4rem; background: var(--cream);
+    border: 1px solid var(--rule-solid); text-align: center;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .carry-title { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--crimson); margin-bottom: 0.8rem; }
+  .carry p { font-size: 1rem; line-height: 1.75; color: var(--ink-mid); }
+  .carry em { color: var(--crimson); font-style: italic; }
+
+  /* ---- ANSWER KEY ---- */
+  .answer-key-banner {
+    background: var(--gold); color: #FBF4E2; text-align: center;
+    font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; padding: 0.7rem 1rem; margin-bottom: 1.6rem;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .answer { padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px dashed var(--rule-solid); }
+  .answer:last-of-type { border-bottom: 1px dashed var(--rule-solid); }
+  .a-prompt { font-weight: 700; color: var(--crimson); font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.45rem; }
+  .a-text {
+    font-style: italic; font-size: 0.97rem; line-height: 1.72; color: var(--ink-mid);
+    background: var(--cream); border-left: 4px solid var(--gold-light); padding: 0.55rem 1rem;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* ---- TEACHER NOTE ---- */
+  .teacher-note {
+    margin-top: 1.6rem; padding: 1.1rem 1.4rem 1.3rem; background: var(--cream);
+    border: 1px solid var(--rule-solid); border-top: 3px solid var(--gold-light);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .tn-title { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+  .teacher-note p { font-size: 0.97rem; line-height: 1.72; color: var(--ink-mid); text-align: justify; margin-bottom: 0.75rem; }
+  .teacher-note p:last-child { margin-bottom: 0; }
+  .tn-ref { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); }
+
+  /* ---- FOOTER ---- */
+  .doc-footer {
+    text-align: center;
+    padding: 2.8rem 3rem 2.4rem;
+    background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-soft) 100%);
+    color: var(--gold-pale);
+    border-top: 3px solid var(--gold-light);
+    margin-top: 0;
+    position: relative;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .doc-footer::after { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(201,168,76,0.4); pointer-events: none; }
+  .footer-ornament { display: block; color: var(--gold-light); font-size: 1rem; letter-spacing: 0.5em; }
+  .footer-text { font-family: 'Cinzel', 'Liberation Serif', serif; font-size: 0.64rem; letter-spacing: 0.18em; color: #FBF6E9; text-transform: uppercase; margin-top: 0.6rem; line-height: 1.9; }
+
+  /* ==================== PRINT ==================== */
+  @page {
+    size: 8.5in 11in;
+    margin: 0.72in 0.62in 0.7in;
+
+    @top-left {
+      width: 15%;
+      content: "";
+      background-color: #7A1F1F;
+      border-bottom: 1pt solid #C9A84C;
+    }
+    @top-center {
+      width: 70%;
+      content: "DISCIPLESHIP CLASS  \00B7  LEVEL 1 SUMMARY";
+      background-color: #7A1F1F;
+      color: #F5EDD8;
+      font-family: 'Cinzel', 'Liberation Serif', Georgia, serif;
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      border-bottom: 1pt solid #C9A84C;
+      padding: 3pt 0;
+      text-align: center;
+      vertical-align: middle;
+    }
+    @top-right {
+      width: 15%;
+      content: "";
+      background-color: #7A1F1F;
+      border-bottom: 1pt solid #C9A84C;
+    }
+    @bottom-left {
+      width: 33.34%;
+      content: "LEVEL 1 SUMMARY";
+      background-color: #7A1F1F;
+      color: #F5EDD8;
+      font-family: 'Cinzel', 'Liberation Serif', Georgia, serif;
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      border-top: 1pt solid #C9A84C;
+      padding: 3pt 0 3pt 6pt;
+      text-align: left;
+      vertical-align: middle;
+    }
+    @bottom-center {
+      width: 33.33%;
+      content: "\2726 \2726 \2726";
+      background-color: #7A1F1F;
+      color: #C9A84C;
+      font-size: 5.5pt;
+      letter-spacing: 0.4em;
+      border-top: 1pt solid #C9A84C;
+      padding: 3pt 0;
+      text-align: center;
+      vertical-align: middle;
+    }
+    @bottom-right {
+      width: 33.33%;
+      content: "PAGE " counter(page) " OF " counter(pages);
+      background-color: #7A1F1F;
+      color: #F5EDD8;
+      font-family: 'Cinzel', 'Liberation Serif', Georgia, serif;
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      border-top: 1pt solid #C9A84C;
+      padding: 3pt 6pt 3pt 0;
+      text-align: right;
+      vertical-align: middle;
+    }
+  }
+
+  /* First page carries the full masthead, so no running band on top */
+  @page :first {
+    @top-left   { content: none; background: none; border: none; }
+    @top-center { content: none; background: none; border: none; }
+    @top-right  { content: none; background: none; border: none; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border: none; max-width: 100%; background: var(--parchment); }
+    .page::before, .page::after { display: none; }
+
+    .doc-header { padding: 1.15rem 1.5rem 1rem; border-bottom-width: 2px; }
+    .doc-header::before { top: 7px; left: 7px; right: 7px; bottom: 7px; }
+    .doc-body { padding: 1rem 0 0.2rem; }
+    .doc-footer { display: none; }
+
+    .preamble, .section-body, .teacher-note p { font-size: 9.8pt; line-height: 1.46; }
+    .preamble { margin-bottom: 0.8rem; }
+    .preamble p, .section-body p { margin-bottom: 0.55rem; }
+    .verse-text, .q-verse, .a-text { font-size: 9.1pt; line-height: 1.45; }
+    .verse { margin: 0.45rem 0 0.5rem; padding: 0.42rem 0.85rem; }
+    .q-verse { padding: 0.45rem 0.9rem; }
+    .q-prompt { font-size: 9.5pt; line-height: 1.45; margin-top: 0.35rem; }
+    .section { margin-top: 0.65rem; }
+    .section-header { padding-bottom: 0.35rem; margin-bottom: 0.55rem; }
+    .section-title { font-size: 1.02rem; }
+    .transition { margin-top: 1rem; padding-top: 0.7rem; font-size: 9.6pt; }
+    .q-block { margin: 0.5rem 0; }
+    .lines { margin-top: 0.32rem; }
+    .lines .line { height: 0.36in; }
+    .worksheet-head { margin-bottom: 0.8rem; }
+    .name-date { margin-bottom: 0.9rem; }
+    .carry { margin-top: 0.9rem; padding: 0.8rem 1.2rem 0.9rem; }
+    .q-verse + .q-verse { margin-top: 0.2rem; }
+    .carry p { font-size: 9.6pt; line-height: 1.55; }
+    .answer { padding-bottom: 0.42rem; margin-bottom: 0.42rem; }
+    .a-prompt { font-size: 9.2pt; margin-bottom: 0.32rem; }
+    .a-text { padding: 0.42rem 0.9rem; }
+    .answer-key-banner { margin-bottom: 1rem; padding: 0.55rem 1rem; }
+    .teacher-note { margin-top: 1.1rem; padding: 0.9rem 1.2rem 1rem; }
+    .teacher-note p { font-size: 9.4pt; line-height: 1.55; margin-bottom: 0.55rem; }
+
+    .verse        { break-inside: avoid; page-break-inside: avoid; }
+    .q-block      { break-inside: avoid; page-break-inside: avoid; }
+    .lines        { break-inside: avoid; page-break-inside: avoid; }
+    .answer       { break-inside: avoid; page-break-inside: avoid; }
+    .carry        { break-inside: avoid; page-break-inside: avoid; }
+    .teacher-note { break-inside: auto; page-break-inside: auto; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .teacher-note p { break-inside: avoid; page-break-inside: avoid; orphans: 3; widows: 3; }
+    .tn-title { break-after: avoid; page-break-after: avoid; }
+    .name-date    { break-inside: avoid; page-break-inside: avoid; }
+    .section      { break-inside: avoid; page-break-inside: avoid; }
+
+    .section-header   { break-after: avoid; page-break-after: avoid; }
+    .worksheet-title  { break-after: avoid; page-break-after: avoid; }
+    .q-head           { break-after: avoid; page-break-after: avoid; }
+    .a-prompt         { break-after: avoid; page-break-after: avoid; }
+    .answer-key-banner{ break-after: avoid; page-break-after: avoid; }
+
+    .print-new-page { break-before: page; page-break-before: always; }
+
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 600px) {
+    .doc-body { padding: 1.6rem 1.4rem 2rem; }
+    .doc-header { padding: 2rem 1.4rem 1.5rem; }
+    .name-date { flex-direction: column; gap: 1rem; }
+  }
+</style>
+
+<style>
+  /* ── BACK NAVIGATION (sticky top bar) ── */
+  .back-nav {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    height: 2.6rem;
+    max-width: 940px;
+    margin: 0 auto 1rem;
+    padding: 0 0.35rem;
+    background: linear-gradient(to bottom, #F3EAD3, var(--cream, #F2EBD9));
+    border: 1px solid rgba(212, 185, 122, 0.55);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(28, 26, 23, 0.10);
+    font-family: 'EB Garamond', Georgia, serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .back-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2rem;
+    padding: 0 0.85rem;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink-mid, #3D3829);
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .back-nav-btn:hover,
+  .back-nav-btn:focus-visible { color: var(--crimson, #7A1F1F); background: rgba(122, 31, 31, 0.06); }
+  .back-nav-btn:focus-visible { outline: 2px solid var(--gold-light, #C9A84C); outline-offset: 0; }
+  .back-nav-arrow { font-family: 'EB Garamond', Georgia, serif; font-size: 1rem; letter-spacing: 0; }
+  .back-nav-sep { width: 1px; height: 1.1rem; background: rgba(201, 168, 76, 0.45); }
+
+  /* the page's own sticky nav must sit below the back bar, not under it */
+  .site-nav { top: 2.6rem; }
+
+  /* ── BACK LINK IN THE FOOTER ── */
+  .back-footer { margin-top: 1.6rem; }
+  .back-footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.25rem;
+    opacity: 0.9;
+    transition: opacity 0.2s ease;
+  }
+  .back-footer-link:hover,
+  .back-footer-link:focus-visible { opacity: 1; }
+  .back-footer-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media (max-width: 480px) {
+    .back-nav { margin-bottom: 0.7rem; padding: 0 0.2rem; }
+    .back-nav-btn { padding: 0 0.6rem; font-size: 0.65rem; letter-spacing: 0.12em; }
+  }
+  @media print { .back-nav, .back-footer { display: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- BACK NAVIGATION -->
+<nav class="back-nav" aria-label="Page navigation">
+  <button type="button" class="back-nav-btn" onclick="if(document.referrer.indexOf(location.origin)===0||history.length&gt;1){history.back()}else{location.href='./'}"><span class="back-nav-arrow" aria-hidden="true">&#8592;</span> Back</button>
+  <span class="back-nav-sep" aria-hidden="true"></span>
+  <a class="back-nav-btn" href="./">Home</a>
+</nav>
+
+<div class="page">
+
+  <!-- ==================== MASTHEAD ==================== -->
+  <header class="doc-header">
+    <span class="header-ornament">&#10022; &#10022; &#10022;</span>
+    <p class="doc-eyebrow">Discipleship Class &middot; The Foundations</p>
+    <h1 class="doc-title">Level 1 Summary</h1>
+    <p class="doc-subtitle">A Review of the Seven Foundation Lessons</p>
+    <div class="header-rule"><span></span><i>&#10022;</i><span></span></div>
+  </header>
+
+  <div class="doc-body">
+
+<div class="preamble">
+      <p>Seven lessons, one road: God loved us first, grace saves us through faith, and His Spirit teaches us to walk in His ways.</p>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">I</span>
+        <h2 class="section-title">Eternal Life</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">John 17:3</span><span class="verse-dot">&#8226;</span><span class="verse-text">And this is life eternal, that they might know thee the only true God, and Jesus Christ, whom thou hast sent.</span></div>
+        <ul class="review-list">
+          <li>Eternal life is <strong>knowing God</strong>, and it begins now, not only when we die.</li>
+          <li>Sin is the transgression of the law (1 John 3:4). It separated us from God, and the blood of Jesus took it away.</li>
+          <li>We show that we know Him by keeping His commandments (1 John 2:3), and we hold fast to the end (Hebrews 3:14).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">II</span>
+        <h2 class="section-title">The Nature of God</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">Malachi 3:6</span><span class="verse-dot">&#8226;</span><span class="verse-text">For I am the LORD, I change not; therefore ye sons of Jacob are not consumed.</span></div>
+        <ul class="review-list">
+          <li>God does not change. The God of Sinai is the God of Calvary.</li>
+          <li>He is merciful and He is just: He forgives sin, and He will by no means clear the guilty (Exodus 34:6&ndash;7).</li>
+          <li>His love comes first (Romans 5:8). Obedience is our answer to His love, never the price of it.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">III</span>
+        <h2 class="section-title">Repentance</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">Acts 3:19</span><span class="verse-dot">&#8226;</span><span class="verse-text">Repent ye therefore, and be converted, that your sins may be blotted out, when the times of refreshing shall come from the presence of the Lord;</span></div>
+        <ul class="review-list">
+          <li>Repentance is a <strong>change of direction</strong>. It begins in the mind, moves the heart, and ends up in the feet.</li>
+          <li>Being sorry is not enough. Godly sorrow turns a man around (2 Corinthians 7:10).</li>
+          <li>Repentance does not buy forgiveness, but it does bear fruit (Acts 26:20). The Father runs to meet the one coming home (Luke 15:20).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">IV</span>
+        <h2 class="section-title">Commitment</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">Luke 9:23</span><span class="verse-dot">&#8226;</span><span class="verse-text">And he said to them all, If any man will come after me, let him deny himself, and take up his cross daily, and follow me.</span></div>
+        <ul class="review-list">
+          <li>Christ gets <strong>first place</strong>, above family, possessions, and our own life (Luke 14:26, 33).</li>
+          <li>Count the cost, put your hand to the plough, and do not look back (Luke 9:62).</li>
+          <li>We are bought with a price and belong to Him (1 Corinthians 6:19&ndash;20). If we love Him, we keep His commandments (John 14:15).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">V</span>
+        <h2 class="section-title">Identity in Christ</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">2 Corinthians 5:17</span><span class="verse-dot">&#8226;</span><span class="verse-text">Therefore if any man be in Christ, he is a new creature: old things are passed away; behold, all things are become new.</span></div>
+        <ul class="review-list">
+          <li>Your past does not name you. You are <strong>washed, sanctified, and justified</strong> (1 Corinthians 6:11).</li>
+          <li>Righteousness is given to us in Christ (2 Corinthians 5:21), and then we live it out (1 John 3:7).</li>
+          <li>God made the new man. We put him on daily as our minds are renewed (Ephesians 4:22&ndash;24).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">VI</span>
+        <h2 class="section-title">What Happens When a Christian Sins?</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">1 John 2:1</span><span class="verse-dot">&#8226;</span><span class="verse-text">My little children, these things write I unto you, that ye sin not. And if any man sin, we have an advocate with the Father, Jesus Christ the righteous:</span></div>
+        <ul class="review-list">
+          <li><strong>Run to God, not from Him.</strong> Confess it, and He forgives and cleanses (1 John 1:9).</li>
+          <li>You do not have to be saved all over again. Christ made one offering, once (Hebrews 10:14).</li>
+          <li>Stumbling is not the same as walking away. Grace is never a license to keep sinning (Romans 6:1&ndash;2; Hebrews 10:26).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <span class="section-num">VII</span>
+        <h2 class="section-title">The Power of a Spirit-Filled Life</h2>
+      </div>
+      <div class="section-body">
+        <div class="verse"><span class="verse-ref">Acts 1:8</span><span class="verse-dot">&#8226;</span><span class="verse-text">But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.</span></div>
+        <ul class="review-list">
+          <li>Every believer has the Spirit (Romans 8:9). The baptism with the Holy Ghost is His <strong>fullness</strong>, giving power to witness and to obey.</li>
+          <li>We receive by asking in faith (Luke 11:13). In Acts, believers spoke with tongues as the Spirit gave them utterance (Acts 2:4).</li>
+          <li>Tongues build up the believer (1 Corinthians 14:4). In church they need an interpreter and good order (1 Corinthians 14:27&ndash;28), and without love they are only noise (1 Corinthians 13:1).</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="carry">
+      <p class="carry-title">&#10022; To Carry With You &#10022;</p>
+      <p>Grace saves, repentance turns, obedience follows, and that order never reverses.</p>
+    </div>
+
+  </div><!-- /doc-body -->
+
+  <footer class="doc-footer">
+    <p class="footer-ornament">&#10022; &#10022; &#10022;</p>
+    <p class="footer-text">Study to shew thyself approved unto God &middot; 2 Timothy 2:15<br>Work the Word &middot; Discipleship Class &middot; Level 1 Summary</p>
+    <p class="back-footer"><a class="back-footer-link" href="./"><span aria-hidden="true">&#8592;</span> Back to Home</a></p>
+</footer>
+
+</div>
+</body>
+</html>
